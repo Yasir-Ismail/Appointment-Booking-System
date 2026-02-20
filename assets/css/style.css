@@ -1,0 +1,191 @@
+:root {
+    --primary-color: #4e73df;
+    --secondary-color: #858796;
+    --success-color: #1cc88a;
+    --info-color: #36b9cc;
+    --warning-color: #f6c23e;
+    --danger-color: #e74a3b;
+    --dark-bg: #0f172a;
+    --glass-bg: rgba(255, 255, 255, 0.05);
+    --glass-border: rgba(255, 255, 255, 0.15);
+}
+
+body {
+    font-family: 'Inter', sans-serif;
+    background: linear-gradient(135deg, #1e293b 0%, #0f172a 100%);
+    color: #f8fafc;
+    min-height: 100vh;
+}
+
+.glass-card {
+    background: var(--glass-bg);
+    backdrop-filter: blur(10px);
+    border: 1px solid var(--glass-border);
+    border-radius: 1rem;
+    padding: 2rem;
+    color: #f8fafc !important;
+}
+
+/* Force override any white backgrounds project-wide */
+.table,
+.list-group-item,
+.card,
+.modal-content,
+.card-header,
+.card-footer,
+.dropdown-menu {
+    background-color: transparent !important;
+    color: #f8fafc !important;
+    border-color: var(--glass-border) !important;
+}
+
+thead,
+tbody,
+tfoot,
+tr,
+td,
+th {
+    background-color: transparent !important;
+    border-color: var(--glass-border) !important;
+    color: inherit !important;
+}
+
+/* Form elements visibility and contrast */
+.form-control,
+.form-select {
+    background-color: rgba(0, 0, 0, 0.2) !important;
+    border: 1px solid var(--glass-border) !important;
+    color: #f8fafc !important;
+}
+
+.form-control:focus,
+.form-select:focus {
+    background-color: rgba(0, 0, 0, 0.3) !important;
+    box-shadow: 0 0 0 0.25rem rgba(54, 185, 204, 0.25) !important;
+    border-color: var(--info-color) !important;
+    color: #fff !important;
+}
+
+/* Fix for white background on table rows in some browsers */
+tr {
+    background-color: transparent !important;
+}
+
+.table-hover tbody tr:hover {
+    background-color: rgba(255, 255, 255, 0.05) !important;
+}
+
+.btn-primary {
+    background: linear-gradient(to right, #4e73df, #224abe);
+    border: none;
+    transition: transform 0.2s;
+}
+
+.btn-primary:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(78, 115, 223, 0.5);
+}
+
+.btn-info {
+    background: linear-gradient(to right, #36b9cc, #258391);
+    border: none;
+    color: white !important;
+}
+
+.btn-outline-info {
+    border-color: #36b9cc;
+    color: #36b9cc;
+}
+
+.btn-outline-info:hover {
+    background: #36b9cc;
+    color: white !important;
+}
+
+/* Improve text visibility on dark background */
+.text-muted {
+    color: #cbd5e1 !important;
+    /* Lighter than before for better contrast */
+}
+
+.text-secondary {
+    color: #e2e8f0 !important;
+}
+
+p,
+li,
+label,
+.form-text {
+    color: #f1f5f9;
+    /* Near white for maximum readability */
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+    color: #ffffff;
+    font-weight: 700;
+}
+
+.nav-link {
+    color: #cbd5e1 !important;
+    transition: all 0.2s ease;
+    padding: 0.5rem 1rem !important;
+    font-weight: 500;
+}
+
+.nav-link:hover,
+.nav-link.active {
+    color: #36b9cc !important;
+}
+
+.navbar-brand {
+    font-size: 1.5rem;
+}
+
+.btn-logout {
+    background-color: #e74a3b !important;
+    color: #ffffff !important;
+    border: none !important;
+    padding: 0.8rem 1.2rem !important;
+    font-weight: 700 !important;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    border-radius: 50px !important;
+    transition: all 0.3s ease;
+}
+
+.btn-logout:hover {
+    background-color: #c0392b !important;
+    color: #ffffff !important;
+    box-shadow: 0 4px 15px rgba(231, 74, 59, 0.5) !important;
+    transform: translateY(-2px);
+}
+
+.btn-logout i {
+    color: white !important;
+}
+
+/* Ensure hamburger menu is white and visible */
+.navbar-toggler {
+    border-color: rgba(255, 255, 255, 0.5) !important;
+}
+
+.navbar-toggler-icon {
+    background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 30 30'%3e%3cpath stroke='white' stroke-linecap='round' stroke-miterlimit='10' stroke-width='2' d='M4 7h22M4 15h22M4 23h22'/%3e%3c/svg%3e") !important;
+}
+
+/* Admin Sidebar Mobile Fix */
+@media (max-width: 767.98px) {
+    .sidebar {
+        min-height: auto !important;
+        position: static !important;
+        z-index: 1000;
+        background: rgba(15, 23, 42, 0.95) !important;
+        border-right: none !important;
+        border-bottom: 1px solid var(--glass-border);
+    }
+}
